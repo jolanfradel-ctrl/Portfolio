@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jolan Fradel · Embedded systems and electronics</title>
+  <meta name="description" content="Jolan Fradel, mechatronics engineering student at INSA Hauts-de-France. Embedded systems for uncrewed vehicles. Looking for a 6-month internship from late February 2027.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23c9441f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Top bar ===== -->
+<div class="bar">
+  <div class="wrap">
+    <a class="me" href="#top">Jolan Fradel</a>
+    <nav>
+      <a href="#newt21">Newt21</a>
+      <a href="#autopilot">Autopilot</a>
+      <a href="#launcher">Launcher</a>
+      <a href="#evtol">eVTOL</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Jolan Fradel</h1>
+        <p class="tagline">Mechatronics engineering student at INSA Hauts-de-France. I work on embedded systems for uncrewed vehicles.</p>
+
+        <ul class="chips">
+          <li class="hot">6-month internship</li>
+          <li>From late February 2027</li>
+          <li>Graduating September 2027</li>
+          <li>Valenciennes, France</li>
+        </ul>
+
+        <ul class="buttons">
+          <li><a class="solid" href="assets/Jolan_Fradel_CV.pdf">CV (PDF)</a></li>
+          <li><a href="https://github.com/jolanfradel-ctrl">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jolan-fradel-175a71263/">LinkedIn</a></li>
+          <li><a href="mailto:jolanfradel@gmail.com">Email</a></li>
+        </ul>
+
+        <div class="intro">
+          <p>I did two internships at Newt21 in Riga, on the electronics of an uncrewed surface vessel built for defence. The boat completed a 100 km autonomous test and was delivered to the Ukrainian Navy.</p>
+          <p>On my own, I am writing an autopilot for an ESP32 from scratch. This year I also lead a six-student eVTOL drone project and build a ping-pong ball launcher at school.</p>
+        </div>
+      </div>
+
+      <figure class="shot">
+        <img src="assets/img/boat.jpg" width="507" height="570" alt="Newt21 uncrewed surface vessel on the water at sunset, with a sensor mast on the deck">
+        <figcaption>The Newt21 boat I worked on.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- ===== Projects at a glance ===== -->
+  <section class="overview" id="glance">
+    <div class="wrap">
+      <p class="label">Projects at a glance</p>
+      <div class="table-scroll">
+        <table class="glance">
+          <thead>
+            <tr><th>Project</th><th>Context</th><th>My part</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr class="teal"><td><a href="#newt21">Newt21 defence USV</a></td><td>Two internships, Riga</td><td>Integration, ECU board, CAN networks</td><td>Delivered, in service</td></tr>
+            <tr class="red"><td><a href="#autopilot">ESP32 autopilot</a></td><td>Personal project</td><td>All of it: firmware, estimation, guidance, ground link</td><td>Tested on foot, paused</td></tr>
+            <tr class="amber"><td><a href="#launcher">Ping-pong ball launcher</a></td><td>School project, two students</td><td>Motor sizing, CAD, firmware, app interface</td><td>Assembly this semester</td></tr>
+            <tr class="green"><td><a href="#evtol">eVTOL medical drone</a></td><td>Final-year project, six students</td><td>Project lead, emergency stop</td><td>Design phase</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 01 Newt21 ===== -->
+  <section class="proj teal" id="newt21">
+    <div class="wrap">
+      <div class="proj-head">
+        <span class="num">01</span>
+        <h2>Newt21 defence USV</h2>
+        <span class="tag">Delivered, in service</span>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Context</dt><dd>Newt21, Riga (Latvia). A small team building uncrewed surface vessels for defence.</dd></div>
+        <div><dt>Dates</dt><dd>Aug 2025 to Jan 2026, then Jul to Aug 2026</dd></div>
+        <div><dt>My role</dt><dd>Mechatronics intern, mostly integration of the boat's electronics</dd></div>
+        <div><dt>Result</dt><dd>100 km autonomous endurance test, then delivery to the Ukrainian Navy</dd></div>
+      </dl>
+
+      <div class="proj-grid">
+        <div class="text">
+          <p class="lead">I worked on the electronics that tie the boat together: the network, the engine control unit and the link to the autopilot.</p>
+          <ul class="points">
+            <li><strong>CAN network.</strong> A FlexCAN network in object-oriented C++ that links the boat's embedded subsystems.</li>
+            <li><strong>ECU board.</strong> A 2-layer board, designed and routed in KiCad. It has a 26 V input, a buck converter, LC filtering and two relays. It now runs on operational boats.</li>
+            <li><strong>ECU migration.</strong> On my second internship, I moved the engine control unit from a Teensy to an STM32. The new ECU drives the engine electronically, so the external mechanical actuator was removed.</li>
+            <li><strong>DroneCAN link.</strong> The link between this ECU and a proprietary autopilot. The supplier's implementation did not follow the standard, so I reverse-engineered its messages.</li>
+            <li><strong>Mechanical parts.</strong> Waterproof, hot-swappable 3D-printed battery boxes and modular carbon-fibre masts. I wrote 3D assembly instructions that cut manufacturing time from two months to four weeks.</li>
+          </ul>
+        </div>
+
+        <div class="figs">
+          <figure class="shot">
+            <img src="assets/img/mast.jpg" width="580" height="943" loading="lazy" alt="Sensor mast and antenna on the deck of the boat, on calm water">
+            <figcaption>Mast on the boat's deck.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 Autopilot ===== -->
+  <section class="proj red" id="autopilot">
+    <div class="wrap">
+      <div class="proj-head">
+        <span class="num">02</span>
+        <h2>ESP32 autopilot</h2>
+        <span class="tag">Tested on foot, paused</span>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Personal project</dd></div>
+        <div><dt>My part</dt><dd>All of it: firmware, estimation, guidance, ground link</dd></div>
+        <div><dt>Paused until</dt><dd>I have a boat to run it on and an RTK GPS. The current GPS limits the waypoint threshold to 3 m.</dd></div>
+        <div><dt>Links</dt><dd><a href="https://github.com/jolanfradel-ctrl/AP">Code on GitHub</a><br><a href="https://drive.google.com/file/d/1Ohgh6ntmwq8lrjhr8YzbLMwZ0B2Uviyj/view?usp=sharing">Walking test video</a></dd></div>
+      </dl>
+
+      <figure class="shot top-shot">
+        <img src="assets/img/gcs.jpg" width="1400" height="531" loading="lazy" alt="Ground interface showing acceleration on three axes, GPS speed, an artificial horizon for roll, and the board's position on a map">
+        <figcaption>The ground interface. Acceleration, GPS speed, roll and position on the map. The interface text is in French.</figcaption>
+      </figure>
+
+      <div class="proj-grid">
+        <div class="text">
+          <p class="lead">At Newt21 we used closed autopilots that we could not inspect or modify. I started this project to write each layer myself: state estimation, waypoint guidance, telemetry and remote firmware updates.</p>
+          <ul class="points">
+            <li><strong>Two cores.</strong> The firmware runs on FreeRTOS and splits the work between the two cores of the ESP32.</li>
+            <li><strong>Navigation on core 1.</strong> A loop at about 100 Hz reads the IMU, magnetometer and GPS, then runs the Kalman filter and the waypoint logic.</li>
+            <li><strong>Communication on core 0.</strong> It starts the 4G modem, keeps an MQTT connection over TLS using raw AT commands, sends telemetry and receives parameters, waypoints and update requests.</li>
+            <li><strong>Safety.</strong> Data shared by the two cores goes through a mutex. A task watchdog restarts the board if the communication task hangs, for example while the modem waits for the network.</li>
+          </ul>
+        </div>
+
+        <div class="text">
+          <div class="where">
+            <h3 style="margin-top:0">Where it stands</h3>
+            <p>Estimation, guidance and the 4G link work. I tested them on foot, carrying the board and following it live on the ground interface.</p>
+            <p style="margin-top:.8em">The control loop and the actuator outputs are not written yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="more">
+        <details>
+          <summary>Hardware</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Part</th><th>Role</th><th>Interface</th></tr></thead>
+              <tbody>
+                <tr><td>LilyGO T-A7670 (ESP32 + A7670 4G modem)</td><td>Main board and cellular link</td><td>On board</td></tr>
+                <tr><td>BMI088</td><td>6-axis IMU</td><td>I2C at 400 kHz</td></tr>
+                <tr><td>HMC5883L (GY-273)</td><td>Magnetometer for tilt-compensated heading</td><td>I2C</td></tr>
+                <tr><td>u-blox NEO-7M</td><td>GPS position and speed (NMEA)</td><td>UART at 9600 baud</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Main software modules</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Module</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td>Kalman filter</td><td>Fuses accelerometer and GPS with three states per axis: position, velocity and accelerometer bias. When the measured acceleration stays close to gravity, the board is considered still and the filter stops drifting.</td></tr>
+                <tr><td>Navigator</td><td>Computes distance and bearing between GPS points. It moves to the next waypoint once the position, projected on the current segment, passes its end. A distance threshold acts as a fallback.</td></tr>
+                <tr><td>Magnetometer driver</td><td>Reads the HMC5883L, applies magnetic declination and compensates heading for roll and pitch from the IMU.</td></tr>
+                <tr><td>Parameter database</td><td>Maps parameter names to variables in memory, so any gain or waypoint can be changed live from the ground with KEY=VALUE messages.</td></tr>
+                <tr><td>MQTT manager</td><td>Runs the MQTT client on the A7670 modem with raw AT commands over TLS (port 8883).</td></tr>
+                <tr><td>OTA updater</td><td>Downloads new firmware over 4G. The download source sits behind an interface, so a Wi-Fi or SD card source can be added without changing the updater.</td></tr>
+                <tr><td>EEPROM manager</td><td>Keeps the filter gains in flash so they survive a reboot.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Ground link</summary>
+          <p>The board sends raw and filtered position, speed, accelerations, attitude, heading and firmware version. From the ground it receives filter gains, the operating mode, up to 20 waypoints with a speed for each, and firmware update URLs. When a new route arrives, the board sends back the length and bearing of every segment, so the operator can check that the route was received correctly.</p>
+        </details>
+
+        <details>
+          <summary>Next steps</summary>
+          <ol>
+            <li>Write the heading and speed PID loops, and the rudder and motor outputs.</li>
+            <li>Mount the board on a small boat for the first water tests.</li>
+            <li>Fit an RTK GPS to bring the waypoint threshold well below 3 m.</li>
+            <li>Replace shared variables between tasks with FreeRTOS queues and tune task priorities.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 Launcher ===== -->
+  <section class="proj amber" id="launcher">
+    <div class="wrap">
+      <div class="proj-head">
+        <span class="num">03</span>
+        <h2>Ping-pong ball launcher</h2>
+        <span class="tag">Assembly this semester</span>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>School project, two students</dd></div>
+        <div><dt>My part</dt><dd>Motor sizing, CAD, firmware and the app interface</dd></div>
+        <div><dt>Status</dt><dd>Parts ordered. Assembly and first tests this semester.</dd></div>
+      </dl>
+
+      <div class="proj-grid flip">
+        <div class="figs">
+          <figure class="shot">
+            <img src="assets/img/launcher-cad.png" width="270" height="303" loading="lazy" alt="CAD model of the launcher: a hopper on top, a hose going down to the launch head, and a round turntable at the base" style="width:270px">
+            <figcaption>CAD of the launcher. Hopper on top, hose down to the launch head, turntable at the base.</figcaption>
+          </figure>
+        </div>
+
+        <div class="text">
+          <p class="lead">A training robot that sits on the table and throws table-tennis balls at a set rate. The player chooses speed, spin and target zone in a phone app connected to the robot over Wi-Fi.</p>
+          <ul class="points">
+            <li><strong>Launch wheels.</strong> The ball leaves between two wheels turning in opposite directions. A speed difference between the wheels gives it spin. 15 m/s from a 40 mm wheel needs 7,200 rpm, so I took 10,000 rpm for margin.</li>
+            <li><strong>No gearbox.</strong> One 1.8° step of the pan motor moves the landing point by 8.6 cm at most, and a target zone is about 50 cm wide. So the stepper drives the turntable directly. A 20 cm bearing carries the weight, so the motor only accelerates the load.</li>
+            <li><strong>Open loop.</strong> No sensors. Each ESC closes its own speed loop on its brushless motor. The steppers are positioned by counting steps, which the torque margins keep reliable.</li>
+            <li><strong>Reused code.</strong> The firmware reuses the object-oriented modules of my autopilot: parameter database, flash storage and remote updates, with Wi-Fi in place of the 4G link.</li>
+          </ul>
+
+          <div class="where">
+            <h3 style="margin-top:0">Where it stands</h3>
+            <p>Nothing built yet. The sizing is done and the parts are ordered.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="more">
+        <details>
+          <summary>Requirements</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Requirement</th><th>Target</th></tr></thead>
+              <tbody>
+                <tr><td>Ball speed</td><td>4 to 15 m/s, adjustable</td></tr>
+                <tr><td>Spin</td><td>Topspin, backspin or flat</td></tr>
+                <tr><td>Placement</td><td>Nine zones on a 3 by 3 grid</td></tr>
+                <tr><td>Rate</td><td>60 balls per minute</td></tr>
+                <tr><td>Hopper</td><td>130 balls</td></tr>
+                <tr><td>Reliability</td><td>Fewer than one jam per 500 throws</td></tr>
+                <tr><td>Control</td><td>Phone app over Wi-Fi, with custom training sequences</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Motor sizing</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Axis</th><th>Requirement</th><th>Calculation</th><th>Choice</th></tr></thead>
+              <tbody>
+                <tr><td>Launch wheels</td><td>15 m/s from a single 40 mm wheel</td><td>7,200 rpm needed, 10,000 rpm with margin</td><td>2 × D2826 brushless (930 KV), 40 A ESCs</td></tr>
+                <tr><td>Tilt, ±45°</td><td>90° in 1 s</td><td>Head inertia 2.1 × 10<sup>-3</sup> kg·m², triangular speed profile: 0.02 N·m</td><td>NEMA 14 stepper (0.1 N·m), A4988 driver</td></tr>
+                <tr><td>Pan</td><td>96° in 1 s</td><td>Upper stage inertia 0.033 kg·m²: 0.22 N·m</td><td>NEMA 17 stepper (0.46 N·m), TMC2209 driver</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Balls fall from the hopper through a steel-reinforced 51 mm hose. I calculated a minimum drop height of 138 mm for a ball to reach the wheels at 1.5 m/s. I made the height adjustable, to tune it once real friction is known.</p>
+          <p>A 24 V supply (Mean Well LRS-200-24) feeds buck converters for 22 V and 5 V.</p>
+        </details>
+
+        <details>
+          <summary>Wiring</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Part</th><th>Role</th><th>ESP32 connection</th></tr></thead>
+              <tbody>
+                <tr><td>ESP32 (NodeMCU)</td><td>Main controller, Wi-Fi link to the app</td><td>On board</td></tr>
+                <tr><td>2 × D2826 + 40 A ESCs</td><td>Launch wheels</td><td>PWM on GPIO 18 and 19</td></tr>
+                <tr><td>NEMA 14 + A4988</td><td>Tilt axis</td><td>STEP, DIR, EN on GPIO 14, 27, 26</td></tr>
+                <tr><td>NEMA 17 + TMC2209</td><td>Pan axis</td><td>STEP, DIR, EN on GPIO 25, 33, 32, UART for setup</td></tr>
+                <tr><td>Mean Well LRS-200-24 + bucks</td><td>230 V to 24 V, 22 V and 5 V</td><td>Power</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Firmware</summary>
+          <p>The firmware turns each shot (speed, spin, zone) into two PWM commands and two step targets. It releases the ball once the wheels are up to speed.</p>
+        </details>
+
+        <details>
+          <summary>Next steps</summary>
+          <ol>
+            <li>Write the drivers: ESC PWM, stepper acceleration ramps, TMC2209 setup over UART.</li>
+            <li>Assemble and calibrate on a bench. Measure speed and landing point for each setting to build the zone-to-angle table.</li>
+            <li>Check the throwing rate and the jam rate over long sessions.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 04 eVTOL ===== -->
+  <section class="proj green" id="evtol">
+    <div class="wrap">
+      <div class="proj-head">
+        <span class="num">04</span>
+        <h2>eVTOL medical drone</h2>
+        <span class="tag">Design phase</span>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Final-year project, six students (three in mechanical engineering, three in mechatronics)</dd></div>
+        <div><dt>Context</dt><dd>Dassault UAV Challenge, a student competition run by Dassault Aviation</dd></div>
+        <div><dt>My part</dt><dd>Project lead, and the emergency stop</dd></div>
+        <div><dt>Deadlines</dt><dd>Design file in December. Final in late May 2027.</dd></div>
+      </dl>
+
+      <div class="proj-grid">
+        <div class="text">
+          <p class="lead">An electric VTOL drone that carries blood bags and urgent medicines between hospitals, clinics and pharmacies in rural areas.</p>
+          <ul class="points">
+            <li><strong>Requirements.</strong> I turned the competition rules into our requirements specification. The first six tests are eliminatory and must be passed in order on the first attempt, so each rule has an owner in the team.</li>
+            <li><strong>Planning.</strong> I built the schedule from the competition milestones, split the work between the six of us, and track progress with a PDCA review.</li>
+            <li><strong>Risks.</strong> I keep a risk register that scores each risk for probability and impact and gives it a fallback. If the 3D-printed airframe is late, for example, we switch to an off-the-shelf foam airframe to test the electronics.</li>
+            <li><strong>Budget.</strong> I costed the drone item by item under the €1,000 cap. I handle funding with Dassault Aviation, the university robotics club and a university grant.</li>
+            <li><strong>Emergency stop.</strong> One eliminatory test requires an emergency stop that cuts every motor in under one second, at any point in the flight. I am building it and linking it to Mission Planner, the open-source ground station, so the operator can trigger it from the ground interface.</li>
+          </ul>
+
+          <div class="where">
+            <h3 style="margin-top:0">Where it stands</h3>
+            <p>Still in design. The design file goes to Dassault Aviation in December.</p>
+          </div>
+        </div>
+
+        <div class="figs">
+          <figure class="shot">
+            <img src="assets/img/evtol-cad.jpg" width="555" height="303" loading="lazy" alt="CAD model of the quadplane drone: a fuselage with a canopy, a main wing and a frame holding lift motors">
+            <figcaption>CAD of the airframe, design phase.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="more">
+        <details>
+          <summary>The drone, target specification</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Item</th><th>Target</th></tr></thead>
+              <tbody>
+                <tr><td>Configuration</td><td>Quadplane: four lift motors for vertical flight, one rear motor for cruise</td></tr>
+                <tr><td>Take-off mass</td><td>5 kg maximum</td></tr>
+                <tr><td>Payload</td><td>1 to 1.5 kg in a sealed capsule</td></tr>
+                <tr><td>Wingspan</td><td>About 1.75 m</td></tr>
+                <tr><td>Avionics</td><td>Pixhawk with PX4, u-blox ZED-F9P RTK GPS, airspeed sensor, telemetry radio</td></tr>
+                <tr><td>Budget</td><td>€1,000 including spare parts</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Next steps</summary>
+          <ol>
+            <li>Send the design file to Dassault Aviation in December.</li>
+            <li>From January to March, finish the CAD, print the parts, assemble the structure and wire the electronics.</li>
+            <li>In April and May, run ground tests including the emergency stop, then hover, transition and cruise flights before the final.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section class="skills" id="skills">
+    <div class="wrap">
+      <p class="label">Skills</p>
+      <h2>What I work with</h2>
+
+      <div class="skill-grid">
+        <div><h3>Embedded</h3><p>C, C++, Arduino framework, FreeRTOS. STM32, ESP32, Teensy.</p></div>
+        <div><h3>Buses and links</h3><p>CAN (DroneCAN, FlexCAN), I2C, UART, Ethernet (RMII), MQTT over TLS, 4G modem AT commands.</p></div>
+        <div><h3>Electronics</h3><p>KiCad, 2-layer PCB design and routing, buck converters, LC filtering, motor and driver sizing.</p></div>
+        <div><h3>Mechanics</h3><p>SolidWorks, CATIA, 3D printing, carbon-fibre masts.</p></div>
+        <div><h3>Estimation and tools</h3><p>Kalman filter. Python, MATLAB/Simulink, 20-sim. PX4, Mission Planner.</p></div>
+        <div><h3>Project work</h3><p>Requirements, scheduling, risk register, PDCA review, budgeting.</p></div>
+        <div><h3>Languages</h3><p>English (fluent, TOEIC 925), French (native), Italian (conversational).</p></div>
+        <div><h3>Education</h3><p>Mechatronics engineering, INSA Hauts-de-France, September 2022 to September 2027.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I am looking for a 6-month embedded systems or electronics internship, starting late February 2027. Email is the best way to reach me.</p>
+      <a class="mail" href="mailto:jolanfradel@gmail.com">jolanfradel@gmail.com</a>
+      <ul class="buttons">
+        <li><a href="https://www.linkedin.com/in/jolan-fradel-175a71263/">LinkedIn</a></li>
+        <li><a href="https://github.com/jolanfradel-ctrl">GitHub</a></li>
+        <li><a href="assets/Jolan_Fradel_CV.pdf">CV (PDF)</a></li>
+      </ul>
+      <footer>Jolan Fradel · Valenciennes, France · Last updated November 2026</footer>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
