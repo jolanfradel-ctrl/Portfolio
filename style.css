@@ -264,3 +264,13 @@ td.nowrap { white-space: nowrap; }
   .proj { background: #fff; }
   figure.shot img { box-shadow: none; }
 }
+
+:root { color-scheme: light; }
+
+section.contact { background: #161616 !important; color: #fbf8f1 !important; }
+section.contact h2,
+section.contact p,
+section.contact a { color: #fbf8f1 !important; }
+section.contact .buttons a { border-color: #fbf8f1 !important; background: transparent !important; box-shadow: 4px 4px 0 #fbf8f1; }
+section.contact a:hover { color: #ff8a5c !important; }
+section.contact footer { color: #aaa79b !important; }
