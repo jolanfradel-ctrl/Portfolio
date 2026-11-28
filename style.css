@@ -214,8 +214,8 @@ td.nowrap { white-space: nowrap; }
 
 /* ---------- Contact ---------- */
 
-.contact { background: var(--ink); color: var(--paper); padding: 88px 0 0; }
-.contact h2 { margin-bottom: 20px; }
+.contact .buttons a { border-color: var(--paper); background: transparent; color: var(--paper); box-shadow: 4px 4px 0 var(--paper); }
+.contact .buttons a:hover { background: transparent; color: var(--paper); box-shadow: 1px 1px 0 var(--paper); }
 .contact p { max-width: 32em; margin: 0 0 28px; font-size: 1.15rem; }
 .contact .mail {
   display: inline-block; margin-bottom: 28px;
